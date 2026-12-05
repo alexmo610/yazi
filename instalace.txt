@@ -8,3 +8,4 @@ sudo pacman -S flameshot
 sudo pacman -S wine libreoffice
 sudo pacman -S w3m lazygit
 yay -S mocp
+#zkouška
