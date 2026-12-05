@@ -127,6 +127,7 @@ keymap = [
     # Goto
     { on = ["g", "h"], run = "cd ~", desc = "Go home" },
     { on = ["g", "c"], run = "cd ~/.config", desc = "Goto ~/.config" },
+    { on = ["g", "l"], run = "cd ~/.local/state/", desc = "Goto ~/.local/state" },
     { on = ["g", "ž"], run = "cd ~/Stažené", desc = "Goto ~/Stažené" },
     { on = ["g", "o"], run = "cd ~/Obrázky", desc = "Goto ~/Obrázky" },
     { on = ["g", "d"], run = "cd ~/Dokumenty/", desc = "Goto ~/Dokumenty/" },
