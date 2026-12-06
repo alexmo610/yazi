@@ -1,0 +1,36 @@
+Nejčastější příčina: na Archu neběží nebo není zvenku dosažitelná služba pro příchozí spojení (typicky SSH), zatímco odchozí spojení ven fungují.
+Na Archu zkontrolujte (předpoklad: připojení přes SSH):
+1. SSH server běží a naslouchá
+sudo pacman -S openssh        # pokud není nainstalovaný
+sudo systemctl enable --now sshd
+systemctl status sshd
+ss -tlnp | grep :22
+2. Firewall nepovoluje port 22
+sudo ufw status
+sudo firewall-cmd --list-all
+sudo nft list ruleset
+Příklad povolení:
+   - UFW: sudo ufw allow ssh
+   - firewalld: sudo firewall-cmd --add-service=ssh --permanent && sudo firewall-cmd --reload
+3. Správná IP / dosažitelnost
+   - Na Archu zjistěte adresu: ip -br addr
+   - V téže LAN použijte lokální IP (např. 192.168.x.x).
+   - Pokud jste v jiné síti (nebo je Arch za NAT), lokální IP zvenku nebude fungovat – je potřeba port forwarding na routeru nebo VPN (např. Tailscale/WireGuard).
+4. Konfigurace SSH
+   - V /etc/ssh/sshd_config zkontrolujte, že ListenAddress neomezuje naslouchání jen na 127.0.0.1.
+   - Po změně: sudo systemctl restart sshd
+Z tohoto počítače otestujte:
+ssh -vvv uzivatel@IP_ARCHU
+- Connection timed out = spojení je blokované/nedosažitelné (firewall, NAT, špatná IP/síť).
+- Connection refused = host je dosažitelný, ale na portu 22 nic neposlouchá.
+- No route to host = problém se směrováním.
+Pokud přímé spojení není možné (NAT bez přístupu k routeru): použijte Tailscale/WireGuard, nebo dočasně reverzní tunel z Archu (který se sem připojit umí):
+# na Archu
+ssh -N -R 2222:localhost:22 uzivatel@IP_TOHOTO_PC
+# pak odsud
+ssh -p 2222 uzivatel@localhost
+(To funguje jen pokud na tomto počítači běží SSH server.)
+ok ja to zkusim doinstalovat
+Dobře. Po instalaci na Archu spusťte a povolte službu:
+sudo systemctl enable --now sshd
+Pak zkontrolujte, že naslouchá (ss -tlnp | grep :22) a že firewall propouští port 22. Pokud se připojení stále nepodaří, pošlete výstup z ssh -vvv uzivatel@IP_ARCHU.
