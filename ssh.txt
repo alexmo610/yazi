@@ -34,3 +34,42 @@ ok ja to zkusim doinstalovat
 Dobře. Po instalaci na Archu spusťte a povolte službu:
 sudo systemctl enable --now sshd
 Pak zkontrolujte, že naslouchá (ss -tlnp | grep :22) a že firewall propouští port 22. Pokud se připojení stále nepodaří, pošlete výstup z ssh -vvv uzivatel@IP_ARCHU.
+
+❯ ssh alex@192.168.1.70
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:LnpjMXuFkqPcNSqpN3CR5kJxe06sd2R691j/fCSqh40.
+Please contact your system administrator.
+Add correct host key in /home/alexpad/.ssh/known_hosts to get rid of this message.
+Offending ED25519 key in /home/alexpad/.ssh/known_hosts:4
+Host key for 192.168.1.70 has changed and you have requested strict checking.
+Host key verification failed.
+
+~
+❯ ping -c 4 192.168.1.70
+PING 192.168.1.70 (192.168.1.70) 56 (84) datových bajtů.
+64 bajtů od 192.168.1.70: pořadí=1 TTL=64 čas=1.92 ms
+64 bajtů od 192.168.1.70: pořadí=2 TTL=64 čas=1.41 ms
+64 bajtů od 192.168.1.70: pořadí=3 TTL=64 čas=1.48 ms
+64 bajtů od 192.168.1.70: pořadí=4 TTL=64 čas=1.50 ms
+
+--- Statistika pingů na 192.168.1.70 ---
+4 paketů odesláno, 4 přijato, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 1.413/1.578/1.917/0.198 ms
+
+~
+❯ ssh --vv alex@192.168.1.70
+unknown option -- -
+usage: ssh [-46AaCfGgKkMNnqsTtVvXxYyZ] [-B bind_interface] [-b bind_address]
+           [-c cipher_spec] [-D [bind_address:]port] [-E log_file]
+           [-e escape_char] [-F configfile] [-I pkcs11] [-i identity_file]
+           [-J destination] [-L address] [-l login_name] [-m mac_spec]
+           [-O ctl_cmd] [-o option] [-P tag] [-p port] [-R address]
+           [-S ctl_path] [-W host:port] [-w local_tun[:remote_tun]]
+           destination [command [argument ...]]
+       ssh [-Q query_option]
