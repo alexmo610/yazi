@@ -22,11 +22,13 @@ max_height = 1600
 
 [opener]
 edit = [
-    { run = 'nvim %s1', block = true, for = "unix" }
+    { run = 'nvim %s1', block = true, for = "unix", desc = "Neovim" },
+    { run = 'kate %s', orphan = true, for = "unix", desc = "Kate" }
 ]
 
 image = [
-    { run = 'nomacs %s1', orphan = true, for = "unix" }
+    { run = 'nomacs %s1', orphan = true, for = "unix", desc = "Nomacs" },
+    { run = 'pdfcraft %s', orphan = true, for = "unix", desc = "PdfCraft" }
 ]
 
 video = [
@@ -34,11 +36,13 @@ video = [
 ]
 
 pdf = [
-    { run = 'okular %s1', orphan = true, for = "unix" }
+    { run = 'okular %s1', orphan = true, for = "unix", desc = "Okular" },
+    { run = 'pdfcraft %s', orphan = true, for = "unix", desc = "PdfCraft" }
 ]
 
 audio = [
-    { run = 'strawberry %s1', orphan = true, for = "unix" }
+    { run = 'strawberry %s1', orphan = true, for = "unix", desc = "Strawberry" },
+    { run = 'mocp %s', block = true, for = "unix", desc = "mocp" }
 ]
 
 archive = [

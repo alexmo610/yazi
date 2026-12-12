@@ -1,3 +1,25 @@
+ratio = [3, 4, 8]
+
+[plugin]
+  append_previewers = [
+    { url = "*", run = "file-extra-metadata" },
+  ]
+
+  # Setup keybind for spotter: https://github.com/sxyazi/yazi/pull/1802
+  append_spotters = [
+    { url = "*", run = "file-extra-metadata" },
+  ]
+# Setup keybind for spotter: https://github.com/sxyazi/yazi/pull/1802
+  spotters = [
+    # ... the rest
+    # Fallback
+    # { name = "*", run = "file" },
+    { url = "*", run = "file-extra-metadata" },
+  ]
+[preview]
+max_width = 1600
+max_height = 1600
+
 [opener]
 edit = [
     { run = 'nvim %s1', block = true, for = "unix" }
@@ -25,6 +47,7 @@ archive = [
 
 [open]
 rules = [
+    { mime = "inode/x-empty", use = "edit" },
     { mime = "text/*", use = "edit" },
     { mime = "image/*", use = "image" },
     { mime = "video/*", use = "video" },
