@@ -1,6 +1,12 @@
 ArcoLinux bspw instalace a instalované soubory
 boot laptop F12 "Laptop"
 
+sudo pacman -S fish
+chsh -s /usr/bin/fish
+git clone https://github.com/CachyOS/cachyos-pkgbuilds.git
+cd cachyos-pkgbuilds/cachyos-fish-config
+makepkg -si
+
 https://achnaton.de.tl/moje.htm
 install luckybackup
 Vscode se spouští v terminále /code git,potom funguje terminal/
