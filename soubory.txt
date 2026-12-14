@@ -37,7 +37,6 @@ Příkaz instalace
 pacman -Sy
 sudo pacman -S mc
 pacman -S git
-base-devel (pro ostatní archlinux ne pro archcraft)
 1 ----------------------------------
 sudo pacman -S mc
 /etc/pacman.d/mirrorlist
@@ -47,6 +46,7 @@ sudo pacman -Syyu
 sudo pacman -S encfs grsync udiskie gufw simple-scan moc clipgrab fd neovim mpv newsboat flameshot soundconverter fish wine wget cups hplip w3m pinta
 3----------------------
 install yay
+sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si
 git clone https://aur.archlinux.org/yay-git.git
 cd yay-git
 makepkg -sri
